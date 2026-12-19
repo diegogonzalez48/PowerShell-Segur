@@ -1,0 +1,20 @@
+# Molts errors no aturen el guió
+$ Get-Item C:\no-existeix; 'i continua'
+? i continua
+# Ni tan sols els captura un try
+$ try { Get-Item C:\no-existeix } catch { 'capturat' } finally { 'fi' }
+? Cannot find path
+$ try { Get-Item C:\no-existeix -ErrorAction Stop } catch { "Capturat: $($_.CategoryInfo.Category)" }
+? Capturat: ObjectNotFound
+# Un programa extern no llança errors: deixa un codi
+$ cmd /c exit 3; "codi: $LASTEXITCODE"
+? codi: 3
+$ $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+$ try { cmd /c exit 3; 'continua com si res' } catch { 'aturat: el programa ha fallat' }
+?7: aturat
+?5: continua com si res
+# StrictMode: una variable mal escrita passa a ser un error
+$ $carpeta = 'dades'; "Esborraria $carpta\*"
+? Esborraria \*
+$ Set-StrictMode -Version Latest; "Esborraria $carpta\*"
+? '$carpta' cannot be retrieved because it has not been set

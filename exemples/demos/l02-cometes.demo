@@ -1,0 +1,21 @@
+# Cometes dobles substitueixen; simples, no
+$ $nom = 'Anna Puig'; "Hola, $nom"; 'Hola, $nom'
+? Hola, Anna Puig
+? Hola, $nom
+# Una propietat dins d'un text necessita $( )
+$ $p = Get-Item C:\Windows; "Creat: $p.CreationTime"
+? .CreationTime
+$ "Creat: $($p.CreationTime.Year)"
+? Creat: 20
+# Aquí els espais no parteixen res: no és Bash
+$ $f = 'informe final.txt'; Set-Content $f 'dades'; Get-Content $f
+? dades
+# Però els claudàtors són comodins!
+$ Set-Content -LiteralPath 'notes[1].txt' 'important'; Test-Path 'notes[1].txt'
+? False
+$ Test-Path -LiteralPath 'notes[1].txt'
+? True
+# El tipus de l'esquerra mana
+$ '10' + 5; 10 + '5'
+? 105
+? 15

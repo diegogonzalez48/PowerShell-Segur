@@ -1,0 +1,13 @@
+# Els registres de Windows també són objectes
+$ Get-WinEvent -LogName System -MaxEvents 3 | Select-Object TimeCreated, Id, ProviderName
+? ProviderName
+# Filtrar a l'origen (FilterHashtable) és molt més ràpid que Where-Object
+$ $filtre = @{ LogName = 'System'; StartTime = (Get-Date).AddDays(-2) }
+$ Get-WinEvent -FilterHashtable $filtre -MaxEvents 200 | Group-Object ProviderName -NoElement | Sort-Object Count -Descending | Select-Object -First 4
+? Count
+# El detall, per nom i des de l'XML; mai retallant el missatge, que canvia amb l'idioma
+$ $e = Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Service Control Manager' } -MaxEvents 1
+$ ([xml]$e.ToXml()).Event.System.Provider.Name
+? Service Control Manager
+$ ([xml]$e.ToXml()).Event.EventData.Data | Select-Object -First 2 Name, '#text'
+? Name

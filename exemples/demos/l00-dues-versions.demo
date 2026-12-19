@@ -1,0 +1,18 @@
+# Windows porta un PowerShell antic, el 5.1. El que evoluciona és el 7
+$ $PSVersionTable.PSVersion.ToString()
+?7: 7.6
+?5: 5.1
+$ [Runtime.InteropServices.RuntimeInformation]::FrameworkDescription
+?7: .NET 10
+?5: .NET Framework
+# Sintaxi nova: al 5.1 no s'entén
+$ $nom = $null; $nom ?? 'convidat'
+?7: convidat
+?5: Unexpected token '??'
+# La trampa dels accents: el mateix text ocupa bytes diferents
+$ Set-Content accents.txt 'àèò' -NoNewline; (Get-Item accents.txt).Length
+?7: 6
+?5: 3
+# Per això, digues sempre la codificació
+$ Set-Content accents.txt 'àèò' -Encoding UTF8; Get-Content accents.txt -Encoding UTF8
+? àèò

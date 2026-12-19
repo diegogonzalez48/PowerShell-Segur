@@ -1,0 +1,14 @@
+# Amagar una ordre en base64 és fàcil
+$ $amagat = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes('"PIRATA a " + $env:COMPUTERNAME')); $amagat.Substring(0, 40)
+$ & $motor -NoProfile -EncodedCommand $amagat
+? PIRATA a
+# I desfer-ho, també
+$ [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($amagat))
+? PIRATA a
+# Una transcripció ho desa tot: ordres i resultats
+$ [void](Start-Transcript -Path sessio.txt); Get-Date -Format yyyy; [void](Stop-Transcript)
+$ Select-String -Path sessio.txt -Pattern '^(Username|Machine|Host Application)' | ForEach-Object Line | ForEach-Object { $_.Substring(0, [Math]::Min(70, $_.Length)) }
+? Username
+# El registre de blocs de codi ja existeix; la política decideix si ho desa tot
+$ Get-WinEvent -ListLog 'Microsoft-Windows-PowerShell/Operational' | Select-Object LogName, IsEnabled
+? True

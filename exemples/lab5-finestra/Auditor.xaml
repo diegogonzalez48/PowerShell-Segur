@@ -1,0 +1,47 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Auditor de seguretat" Width="900" Height="620" MinWidth="640" MinHeight="420"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14">
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="Desa" Content="_Desa CSV" IsEnabled="False" Padding="16,8" Margin="0,0,8,0"/>
+        <Button x:Name="Executa" Content="_Executa" IsDefault="True" Padding="24,8"/>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="Auditor de seguretat" FontSize="24" FontWeight="SemiBold"/>
+        <TextBlock x:Name="Equip" Opacity="0.75"/>
+      </StackPanel>
+    </DockPanel>
+
+    <ProgressBar x:Name="Progres" Grid.Row="1" Height="4" Margin="0,16,0,12" IsIndeterminate="True" Visibility="Hidden"/>
+
+    <ListView x:Name="Llista" Grid.Row="2" AutomationProperties.Name="Resultats de l'auditoria">
+      <ListView.View>
+        <GridView>
+          <GridViewColumn Header="Estat" Width="90">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock x:Name="T" Text="{Binding Estat}" FontWeight="Bold"/>
+                <DataTemplate.Triggers>
+                  <DataTrigger Binding="{Binding Estat}" Value="OK"><Setter TargetName="T" Property="Foreground" Value="#1E9E5A"/></DataTrigger>
+                  <DataTrigger Binding="{Binding Estat}" Value="AVIS"><Setter TargetName="T" Property="Foreground" Value="#C77700"/></DataTrigger>
+                  <DataTrigger Binding="{Binding Estat}" Value="MAL"><Setter TargetName="T" Property="Foreground" Value="#E5484D"/></DataTrigger>
+                </DataTemplate.Triggers>
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn Header="Comprovació" Width="220" DisplayMemberBinding="{Binding Comprovacio}"/>
+          <GridViewColumn Header="Detall" Width="460" DisplayMemberBinding="{Binding Detall}"/>
+        </GridView>
+      </ListView.View>
+    </ListView>
+
+    <TextBlock x:Name="Peu" Grid.Row="3" Margin="0,14,0,0" TextWrapping="Wrap" Text="Prem Executa. Només es llegeix: no es canvia res."
+               AutomationProperties.LiveSetting="Polite"/>
+  </Grid>
+</Window>

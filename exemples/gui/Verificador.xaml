@@ -1,0 +1,23 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Verificador de fitxers" Width="640" SizeToContent="Height" MinWidth="460"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14">
+  <StackPanel Margin="24">
+    <TextBlock Text="Verificador de fitxers" FontSize="24" FontWeight="SemiBold"/>
+    <TextBlock Text="Comprova que un fitxer baixat és el que diu el web oficial." Opacity="0.75" Margin="0,4,0,20"/>
+
+    <Label Target="{Binding ElementName=Fitxer}" Content="_Fitxer" Padding="0,0,0,4"/>
+    <DockPanel Margin="0,0,0,14">
+      <Button x:Name="Tria" DockPanel.Dock="Right" Content="_Tria…" Margin="8,0,0,0" Padding="16,6"/>
+      <TextBox x:Name="Fitxer" IsReadOnly="True" Padding="8,6"/>
+    </DockPanel>
+
+    <Label Target="{Binding ElementName=Suma}" Content="_SHA-256 publicat" Padding="0,0,0,4"/>
+    <TextBox x:Name="Suma" MaxLength="80" Padding="8,6" FontFamily="Consolas" FontSize="13"/>
+
+    <Button x:Name="Comprova" Content="_Comprova" IsDefault="True" IsEnabled="False"
+            HorizontalAlignment="Left" Margin="0,20,0,16" Padding="24,8"/>
+    <TextBlock x:Name="Resultat" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" MinHeight="24"
+               AutomationProperties.LiveSetting="Assertive"/>
+  </StackPanel>
+</Window>

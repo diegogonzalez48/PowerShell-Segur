@@ -1,0 +1,20 @@
+# Crear i recórrer fitxers: cada element és un objecte sencer
+$ 1..3 | ForEach-Object { Set-Content "acta $_.txt" "Acta número $_" }
+$ foreach ($f in Get-ChildItem -Filter *.txt) { '{0}: {1} bytes' -f $f.Name, $f.Length }
+? acta 2.txt:
+# Un CSV es llegeix com a objectes, amb les columnes com a propietats
+$ @'
+> usuari;departament
+> anna.puig;Vendes
+> joan.serra;Direcció
+> pere.vila;Vendes
+> '@ | Set-Content usuaris.csv -Encoding UTF8
+$ $usuaris = Import-Csv usuaris.csv -Delimiter ';' -Encoding UTF8; $usuaris | Group-Object departament -NoElement
+? 2 Vendes
+# Abans d'esborrar, assaja: -WhatIf diu què faria i no ho fa
+$ Remove-Item *.txt -WhatIf
+? What if: Performing the operation "Remove File"
+$ (Get-ChildItem -Filter *.txt).Count
+? 3
+$ Remove-Item *.txt; @(Get-ChildItem -Filter *.txt).Count
+? 0
