@@ -13,7 +13,7 @@ PS C:\lab> Get-Ocupacio -Unitat C
 
 Unitat Ocupat Avis
 ------ ------ ----
-C:\        81 True
+C:\        83 True
 
 
 PS C:\lab> Get-Ocupacio -Unitat 'C; calc'
@@ -39,7 +39,7 @@ At line:1 char:33
 
 # Torna un objecte: es pot filtrar, ordenar o exportar
 PS C:\lab> Get-Ocupacio C | ConvertTo-Json -Compress
-{"Unitat":"C:\\","Ocupat":81,"Avis":true}
+{"Unitat":"C:\\","Ocupat":83,"Avis":true}
 
 # SupportsShouldProcess regala -WhatIf i -Confirm
 PS C:\lab> function Clear-Temporal {

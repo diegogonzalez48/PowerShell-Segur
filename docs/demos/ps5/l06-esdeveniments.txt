@@ -3,9 +3,9 @@ PS C:\lab> Get-WinEvent -LogName System -MaxEvents 3 | Select-Object TimeCreated
 
 TimeCreated             Id ProviderName
 -----------             -- ------------
-12/19/2026 8:35:24 AM 7036 Service Control Manager
-12/19/2026 8:34:57 AM 7036 Service Control Manager
-12/19/2026 8:34:53 AM 7036 Service Control Manager
+12/19/2026 8:46:16 AM 7036 Service Control Manager
+12/19/2026 8:46:08 AM 7036 Service Control Manager
+12/19/2026 8:45:56 AM 7036 Service Control Manager
 
 
 
@@ -15,10 +15,10 @@ PS C:\lab> Get-WinEvent -FilterHashtable $filtre -MaxEvents 200 | Group-Object P
 
 Count Name
 ----- ----
-  109 Service Control Manager
+  102 Service Control Manager
    22 Microsoft-Windows-Hype...
    21 Microsoft-Windows-Http...
-   10 Microsoft-Windows-Hype...
+   11 Microsoft-Windows-Hype...
 
 
 
@@ -30,5 +30,5 @@ PS C:\lab> ([xml]$e.ToXml()).Event.EventData.Data | Select-Object -First 2 Name,
 
 Name   #text
 ----   -----
-param1 Software Protection
+param1 Windows Insider Service
 param2 stopped

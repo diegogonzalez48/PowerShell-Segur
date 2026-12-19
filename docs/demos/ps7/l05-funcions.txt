@@ -13,7 +13,7 @@ PS C:\lab> Get-Ocupacio -Unitat C
 
 Unitat Ocupat Avis
 ------ ------ ----
-C:\        83 True
+C:\        81 True
 
 PS C:\lab> Get-Ocupacio -Unitat 'C; calc'
 Get-Ocupacio: Cannot validate argument on parameter 'Unitat'. The argument "C; calc" does not match the "^[A-Za-z]$" pattern. Supply an argument that matches "^[A-Za-z]$" and try the command again.
@@ -22,7 +22,7 @@ Get-Ocupacio: Cannot validate argument on parameter 'Llindar'. The 500 argument 
 
 # Torna un objecte: es pot filtrar, ordenar o exportar
 PS C:\lab> Get-Ocupacio C | ConvertTo-Json -Compress
-{"Unitat":"C:\\","Ocupat":83,"Avis":true}
+{"Unitat":"C:\\","Ocupat":81,"Avis":true}
 
 # SupportsShouldProcess regala -WhatIf i -Confirm
 PS C:\lab> function Clear-Temporal {

@@ -26,19 +26,19 @@ DisplayName         string DisplayName {get;set;}
 # Filtrar, ordenar i triar, sense retallar columnes
 PS C:\lab> Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 3 Name, Id, @{ n = 'MB'; e = { [int]($_.WorkingSet64 / 1MB) } }
 
-Name                      Id  MB
-----                      --  --
-MsMpEng                 4032 161
-explorer                6884 160
-StartMenuExperienceHost 7444 133
+Name         Id  MB
+----         --  --
+explorer   5028 162
+MsMpEng    4084 161
+powershell 9004 143
 
 
 PS C:\lab> Get-Service | Where-Object Status -eq 'Running' | Group-Object StartType -NoElement
 
 Count Name
 ----- ----
-   63 Automatic
-   42 Manual
+   62 Automatic
+   43 Manual
 
 
 

@@ -4,8 +4,8 @@ PS C:\lab> Invoke-ScriptAnalyzer dolent.ps1 | Select-Object Severity, RuleName
 
 Severity RuleName
 -------- --------
- Warning PSAvoidUsingCmdletAliases
  Warning PSUseDeclaredVarsMoreThanAssignments
+ Warning PSAvoidUsingCmdletAliases
    Error PSAvoidUsingConvertToSecureStringWithPlainText
  Warning PSAvoidUsingInvokeExpression
 

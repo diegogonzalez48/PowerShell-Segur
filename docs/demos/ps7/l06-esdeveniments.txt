@@ -3,9 +3,9 @@ PS C:\lab> Get-WinEvent -LogName System -MaxEvents 3 | Select-Object TimeCreated
 
 TimeCreated             Id ProviderName
 -----------             -- ------------
-12/19/2026 8:35:06 AM 7036 Service Control Manager
-12/19/2026 8:35:06 AM 7036 Service Control Manager
-12/19/2026 8:34:41 AM 7036 Service Control Manager
+12/19/2026 8:44:56 AM 7036 Service Control Manager
+12/19/2026 8:44:50 AM 7036 Service Control Manager
+12/19/2026 8:44:49 AM 7036 Service Control Manager
 
 
 # Filtrar a l'origen (FilterHashtable) és molt més ràpid que Where-Object
@@ -14,10 +14,10 @@ PS C:\lab> Get-WinEvent -FilterHashtable $filtre -MaxEvents 200 | Group-Object P
 
 Count Name
 ----- ----
-  119 Service Control Manager
+  116 Service Control Manager
    22 Microsoft-Windows-Hyper-…
    21 Microsoft-Windows-HttpSe…
-    5 Microsoft-Windows-Hyper-…
+   10 Microsoft-Windows-Hyper-…
 
 
 # El detall, per nom i des de l'XML; mai retallant el missatge, que canvia amb l'idioma
@@ -28,5 +28,5 @@ PS C:\lab> ([xml]$e.ToXml()).Event.EventData.Data | Select-Object -First 2 Name,
 
 Name   #text
 ----   -----
-param1 Device Install Service
+param1 Software Protection
 param2 stopped

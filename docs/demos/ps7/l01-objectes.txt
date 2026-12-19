@@ -26,16 +26,16 @@ PS C:\lab> Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -F
 
 Name                      Id  MB
 ----                      --  --
-explorer                3492 162
-MsMpEng                 3996 161
-StartMenuExperienceHost 7456 132
+MsMpEng                 3904 161
+explorer                6772 158
+StartMenuExperienceHost 7756 130
 
 PS C:\lab> Get-Service | Where-Object Status -eq 'Running' | Group-Object StartType -NoElement
 
 Count Name
 ----- ----
    67 Automatic
-   41 Manual
+   40 Manual
 
 
 # Format-Table, sempre al final: després ja no hi ha serveis, només dibuix

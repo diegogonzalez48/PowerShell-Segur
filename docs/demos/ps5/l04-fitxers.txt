@@ -23,9 +23,9 @@ Count Name
 
 # Abans d'esborrar, assaja: -WhatIf diu què faria i no ho fa
 PS C:\lab> Remove-Item *.txt -WhatIf
-What if: Performing the operation "Remove File" on target "C:\Users\runneradmin\AppData\Local\Temp\demo-6febe439-a1ea-4c81-bd79-326c18b3fef2\acta 1.txt".
-What if: Performing the operation "Remove File" on target "C:\Users\runneradmin\AppData\Local\Temp\demo-6febe439-a1ea-4c81-bd79-326c18b3fef2\acta 2.txt".
-What if: Performing the operation "Remove File" on target "C:\Users\runneradmin\AppData\Local\Temp\demo-6febe439-a1ea-4c81-bd79-326c18b3fef2\acta 3.txt".
+What if: Performing the operation "Remove File" on target "C:\Users\runneradmin\AppData\Local\Temp\demo-89632a98-8e29-4cfa-b02e-b24b5efd2631\acta 1.txt".
+What if: Performing the operation "Remove File" on target "C:\Users\runneradmin\AppData\Local\Temp\demo-89632a98-8e29-4cfa-b02e-b24b5efd2631\acta 2.txt".
+What if: Performing the operation "Remove File" on target "C:\Users\runneradmin\AppData\Local\Temp\demo-89632a98-8e29-4cfa-b02e-b24b5efd2631\acta 3.txt".
 PS C:\lab> (Get-ChildItem -Filter *.txt).Count
 3
 PS C:\lab> Remove-Item *.txt; @(Get-ChildItem -Filter *.txt).Count
