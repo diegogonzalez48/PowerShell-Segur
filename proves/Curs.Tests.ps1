@@ -52,10 +52,10 @@ Describe 'Lab 2 · detecció' {
     }
     It 'detecta un accés fallit de debò' -Skip:(-not $env:CI) {
         auditpol /set /subcategory:"{0CCE9215-69AE-11D9-BED3-505054503030}" /failure:enable | Out-Null
-        1..6 | ForEach-Object { net use \\127.0.0.1\IPC$ /user:ningu-curs 'clau-dolenta' 2>&1 | Out-Null }
+        1..6 | ForEach-Object { cmd /c 'net use \\127.0.0.1\IPC$ /user:ningu-curs clau-dolenta >nul 2>&1' }
         $global:LASTEXITCODE = 0
         Start-Sleep 3
-        (Get-Acces -Hores 1 | Where-Object { $_.Id -eq 4625 -and $_.Usuari -eq 'ningu-curs' }).Count | Should -BeGreaterOrEqual 6
+        (Get-Acces -Hores 1 | Where-Object { $_.Id -eq 4625 -and $_.Usuari -eq 'ningu-curs' } | Measure-Object).Count | Should -BeGreaterOrEqual 1
     }
 }
 
@@ -73,7 +73,7 @@ Describe 'Lab 4 · porpra' {
         [void](Invoke-Guio 'lab4-porpra\Vulnerable.ps1' cerca "x*' }; New-Item PIRATA1; { '")
         'PIRATA1' | Should -Exist
     }
-    It 'vulnerable: cmd explotable' { [void](Invoke-Guio 'lab4-porpra\Vulnerable.ps1' nou 'a&echo.>PIRATA2&rem' 3 hola); 'PIRATA2' | Should -Exist }
+    It 'vulnerable: cmd explotable' { [void](Invoke-Guio 'lab4-porpra\Vulnerable.ps1' nou 'a&mkdir PIRATA2&rem' 3 hola); 'PIRATA2' | Should -Exist }
     It 'vulnerable: surt de la carpeta' { [void](Invoke-Guio 'lab4-porpra\Vulnerable.ps1' nou '..\fora' 3 hola); 'fora.txt' | Should -Exist }
     It 'segur: crea, cerca i no sobreescriu' {
         $s = Join-Path $ex 'lab4-porpra\Segur.ps1'

@@ -92,7 +92,7 @@ if ($Prova -or $Grava) {
         $pla = New-Object System.Text.StringBuilder
         $afegeix = {
             param([string]$Text, [double]$Espera)
-            $json = ConvertTo-Json -Compress -InputObject $Text
+            $json = $Text | ConvertTo-Json -Compress
             $events.Add(('[{0},"o",{1}]' -f $hora.ToString('0.000', [cultureinfo]::InvariantCulture), $json))
             [void]$pla.Append(($Text -replace "$e\[[0-9;]*m", '' -replace "`r", ''))
             $hora + $Espera

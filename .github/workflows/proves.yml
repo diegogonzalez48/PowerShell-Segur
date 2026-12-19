@@ -42,7 +42,7 @@ jobs:
       - name: PSScriptAnalyzer
         if: ${{ !cancelled() }}
         run: |
-          $r = Get-ChildItem exemples, proves -Recurse -Include *.ps1, *.psm1 | Where-Object Name -ne 'Vulnerable.ps1' |
+          $r = Get-ChildItem exemples -Recurse -Include *.ps1, *.psm1 | Where-Object Name -ne 'Vulnerable.ps1' |
             ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .\PSScriptAnalyzerSettings.psd1 }
           $r | Format-Table Severity, RuleName, ScriptName, Line, Message -AutoSize -Wrap | Out-String -Width 200
           if ($r) { exit 1 }

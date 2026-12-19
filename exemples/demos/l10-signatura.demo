@@ -12,6 +12,6 @@ $ Set-Content hola.ps1 ((Get-Content hola.ps1 -Raw) -replace 'Hola', 'PIRATA') -
 ? HashMismatch
 $ Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)"
 # Mode restringit: els cmdlets van, però .NET i la API de Windows no
-$ & $motor -NoProfile -Command '$ExecutionContext.SessionState.LanguageMode = "ConstrainedLanguage"; (Get-Date).Year; [IO.File]::Exists("C:\")'
+$ & $motor -NoProfile -Command '$ExecutionContext.SessionState.LanguageMode = ''ConstrainedLanguage''; (Get-Date).Year; [IO.File]::Exists(''C:/'')'
 ? 20
 ? only on core types

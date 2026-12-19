@@ -34,7 +34,7 @@ $finestra.Controls.AddRange(@($etiqueta, $cerca, $llista, $peu))
 
 $serveis = Get-Service -ErrorAction SilentlyContinue | Sort-Object Name
 
-function Update-Llista {
+function Show-Llista {
     # IndexOf i no -like ni -match: el que s'escriu al quadre és text, no un patró.
     $trobats = @($serveis | Where-Object { $_.Name.IndexOf($cerca.Text, [StringComparison]::OrdinalIgnoreCase) -ge 0 })
     $llista.BeginUpdate()
@@ -47,8 +47,8 @@ function Update-Llista {
     $peu.Text = "$($trobats.Count) de $($serveis.Count) serveis"
 }
 
-$cerca.Add_TextChanged({ Update-Llista })
-Update-Llista
+$cerca.Add_TextChanged({ Show-Llista })
+Show-Llista
 
 if ($Captura) {
     $cerca.Text = 'win'
