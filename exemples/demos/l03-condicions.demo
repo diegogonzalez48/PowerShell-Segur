@@ -1,0 +1,19 @@
+# Per defecte, no distingeix majúscules
+$ 'ADMIN' -eq 'admin'; 'ADMIN' -ceq 'admin'
+? True
+? False
+# Compte: comparar una llista no respon sí o no, sinó que filtra
+$ 'lector', 'bloquejat', 'editor' -ne 'bloquejat'
+? lector
+# Un usuari bloquejat que entra igualment
+$ $rols = 'lector', 'bloquejat'; if ($rols -ne 'bloquejat') { 'ENTRA' } else { 'DENEGAT' }
+? ENTRA
+$ if ($rols -contains 'bloquejat') { 'DENEGAT' } else { 'ENTRA' }
+? DENEGAT
+# Un número que arriba com a text es compara com a text
+$ $edat = '9'; $edat -ge 18; [int]$edat -ge 18
+? True
+? False
+# Denegar per defecte
+$ switch ('convidat') { 'admin' { 'entra' } 'tecnic' { 'entra' } default { 'DENEGAT' } }
+? DENEGAT

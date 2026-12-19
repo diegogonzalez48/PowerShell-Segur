@@ -1,0 +1,23 @@
+# Invoke-Expression converteix un text en codi
+$ $carpeta = '.; "PIRATA: soc $env:USERNAME"'
+$ Invoke-Expression "Get-ChildItem -Name $carpeta"
+? PIRATA: soc
+# Passat com a argument, el mateix text només és un nom estrany
+$ Get-ChildItem -Name -LiteralPath $carpeta
+? Cannot find
+# ExpandString també executa codi, i sembla innocent
+$ $plantilla = 'Benvolgut $("PIRATA")'; $ExecutionContext.InvokeCommand.ExpandString($plantilla)
+? Benvolgut PIRATA
+# I cridar cmd obre la porta d'un altre intèrpret
+$ $fitxer = 'a.txt & echo PIRATA'; cmd /c "echo Busco $fitxer"
+? PIRATA
+# Ruta que surt de la carpeta
+$ $base = (New-Item dades -ItemType Directory).FullName; Set-Content secret.txt 'SECRET'
+$ Get-Content (Join-Path $base '..\secret.txt')
+? SECRET
+$ $ruta = [IO.Path]::GetFullPath((Join-Path $base '..\secret.txt')); $ruta.StartsWith("$base\")
+? False
+# Validar: dir què s'accepta. \z i no $, que deixa passar un salt de línia final
+$ "anna`n" -match '^[a-z]+$'; "anna`n" -match '^[a-z]+\z'
+? True
+? False

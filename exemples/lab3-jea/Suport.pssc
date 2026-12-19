@@ -1,0 +1,11 @@
+﻿@{
+    SchemaVersion       = '2.0.0.0'
+    GUID                = 'c9a3b1de-6f0a-4b43-9a5f-2a7d1c0f4e90'
+    Author              = 'Diego González'
+    # RestrictedRemoteServer: només 8 ordres bàsiques i cap accés al llenguatge (NoLanguage).
+    SessionType         = 'RestrictedRemoteServer'
+    # La feina la fa un compte virtual temporal; l'usuari no és mai administrador.
+    RunAsVirtualAccount = $true
+    TranscriptDirectory = 'C:\ProgramData\JEA\Transcripcions'
+    RoleDefinitions     = @{ 'BUILTIN\Remote Management Users' = @{ RoleCapabilities = 'Suport' } }
+}

@@ -1,0 +1,19 @@
+# La política d'execució evita accidents, no atacs
+PS C:\lab> Set-Content hola.ps1 "'Hola des del guió'"
+PS C:\lab> & $motor -NoProfile -ExecutionPolicy AllSigned -File hola.ps1
+SecurityError: File C:\Users\runneradmin\AppData\Local\Temp\demo-924807a0-65c0-416f-9a06-1d464068487a\hola.ps1 cannot be loaded. The file C:\Users\runneradmin\AppData\Local\Temp\demo-924807a0-65c0-416f-9a06-1d464068487a\hola.ps1 is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170.
+PS C:\lab> & $motor -NoProfile -ExecutionPolicy Bypass -File hola.ps1
+Hola des del guió
+
+# La signatura sí que diu qui l'ha fet i si algú l'ha tocat
+PS C:\lab> $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Curs PowerShell' -CertStoreLocation Cert:\CurrentUser\My
+PS C:\lab> [void](Set-AuthenticodeSignature hola.ps1 -Certificate $cert); (Get-AuthenticodeSignature hola.ps1).SignerCertificate.Subject
+CN=Curs PowerShell
+PS C:\lab> Set-Content hola.ps1 ((Get-Content hola.ps1 -Raw) -replace 'Hola', 'PIRATA') -NoNewline; (Get-AuthenticodeSignature hola.ps1).Status
+HashMismatch
+PS C:\lab> Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)"
+
+# Mode restringit: els cmdlets van, però .NET i la API de Windows no
+PS C:\lab> & $motor -NoProfile -Command '$ExecutionContext.SessionState.LanguageMode = ''ConstrainedLanguage''; (Get-Date).Year; [IO.File]::Exists(''C:/'')'
+2026
+InvalidOperation: Cannot invoke method. Method invocation is supported only on core types in this language mode.

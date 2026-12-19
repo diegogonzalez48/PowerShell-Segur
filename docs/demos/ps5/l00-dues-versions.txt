@@ -1,0 +1,26 @@
+# Windows porta un PowerShell antic, el 5.1. El que evoluciona és el 7
+PS C:\lab> $PSVersionTable.PSVersion.ToString()
+5.1.26100.34029
+PS C:\lab> [Runtime.InteropServices.RuntimeInformation]::FrameworkDescription
+.NET Framework 4.8.9366.0
+
+# Sintaxi nova: al 5.1 no s'entén
+PS C:\lab> $nom = $null; $nom ?? 'convidat'
+Exception calling "Create" with "1" argument(s): "At line:1 char:20
++ $nom = $null; $nom ?? 'convidat'
++                    ~~
+Unexpected token '??' in expression or statement."
+At D:\a\PowerShell-Segur\PowerShell-Segur\exemples\demos\demo.ps1:149 char:15
++ ...       try { . ([scriptblock]::Create($demoText)) 2>&1 | Out-String -S ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ParseException
+
+
+# La trampa dels accents: el mateix text ocupa bytes diferents
+PS C:\lab> Set-Content accents.txt 'àèò' -NoNewline; (Get-Item accents.txt).Length
+3
+
+# Per això, digues sempre la codificació
+PS C:\lab> Set-Content accents.txt 'àèò' -Encoding UTF8; Get-Content accents.txt -Encoding UTF8
+àèò

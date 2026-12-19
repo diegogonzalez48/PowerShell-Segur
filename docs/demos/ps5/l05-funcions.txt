@@ -1,0 +1,54 @@
+# Una funció que valida el que li donen abans de fer res
+PS C:\lab> function Get-Ocupacio {
+>>     [CmdletBinding()]
+>>     param(
+>>         [Parameter(Mandatory)][ValidatePattern('^[A-Za-z]$')][string]$Unitat,
+>>         [ValidateRange(1, 100)][int]$Llindar = 80
+>>     )
+>>     $d = [IO.DriveInfo]::new($Unitat)
+>>     $us = [int](100 - 100 * $d.TotalFreeSpace / $d.TotalSize)
+>>     [pscustomobject]@{ Unitat = $d.Name; Ocupat = $us; Avis = $us -ge $Llindar }
+>> }
+PS C:\lab> Get-Ocupacio -Unitat C
+
+Unitat Ocupat Avis
+------ ------ ----
+C:\        83 True
+
+
+PS C:\lab> Get-Ocupacio -Unitat 'C; calc'
+Get-Ocupacio : Cannot validate argument on parameter 'Unitat'. The argument "C; calc" does not
+match the "^[A-Za-z]$" pattern. Supply an argument that matches "^[A-Za-z]$" and try the command
+again.
+At line:1 char:22
++ Get-Ocupacio -Unitat 'C; calc'
++                      ~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Get-Ocupacio], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Get-Ocupacio
+
+PS C:\lab> Get-Ocupacio -Unitat C -Llindar 500
+Get-Ocupacio : Cannot validate argument on parameter 'Llindar'. The 500 argument is greater than
+the maximum allowed range of 100. Supply an argument that is less than or equal to 100 and then
+try the command again.
+At line:1 char:33
++ Get-Ocupacio -Unitat C -Llindar 500
++                                 ~~~
+    + CategoryInfo          : InvalidData: (:) [Get-Ocupacio], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Get-Ocupacio
+
+
+# Torna un objecte: es pot filtrar, ordenar o exportar
+PS C:\lab> Get-Ocupacio C | ConvertTo-Json -Compress
+{"Unitat":"C:\\","Ocupat":83,"Avis":true}
+
+# SupportsShouldProcess regala -WhatIf i -Confirm
+PS C:\lab> function Clear-Temporal {
+>>     [CmdletBinding(SupportsShouldProcess)]
+>>     param([Parameter(Mandatory)][string]$Carpeta)
+>>     foreach ($f in Get-ChildItem -LiteralPath $Carpeta -File) {
+>>         if ($PSCmdlet.ShouldProcess($f.Name, 'Esborrar')) { Remove-Item -LiteralPath $f.FullName }
+>>     }
+>> }
+PS C:\lab> Set-Content a.tmp 1; Clear-Temporal . -WhatIf; Test-Path a.tmp
+What if: Performing the operation "Esborrar" on target "a.tmp".
+True

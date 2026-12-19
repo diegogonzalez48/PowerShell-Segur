@@ -1,0 +1,10 @@
+﻿@{
+    GUID           = '5d0c2d0e-8f2b-4f0e-8d57-0b7d7f1f3c11'
+    Author         = 'Diego González'
+    Description    = 'Suport de primer nivell'
+    VisibleCmdlets = @(
+        'Get-Service'
+        # Només aquest servei: el valor del paràmetre també es limita.
+        @{ Name = 'Restart-Service'; Parameters = @{ Name = 'Name'; ValidateSet = 'Spooler' } }
+    )
+}

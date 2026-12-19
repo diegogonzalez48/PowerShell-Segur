@@ -1,0 +1,31 @@
+# Una funció que valida el que li donen abans de fer res
+$ function Get-Ocupacio {
+>     [CmdletBinding()]
+>     param(
+>         [Parameter(Mandatory)][ValidatePattern('^[A-Za-z]$')][string]$Unitat,
+>         [ValidateRange(1, 100)][int]$Llindar = 80
+>     )
+>     $d = [IO.DriveInfo]::new($Unitat)
+>     $us = [int](100 - 100 * $d.TotalFreeSpace / $d.TotalSize)
+>     [pscustomobject]@{ Unitat = $d.Name; Ocupat = $us; Avis = $us -ge $Llindar }
+> }
+$ Get-Ocupacio -Unitat C
+? C:\
+$ Get-Ocupacio -Unitat 'C; calc'
+? ^[A-Za-z]$
+$ Get-Ocupacio -Unitat C -Llindar 500
+? 500
+# Torna un objecte: es pot filtrar, ordenar o exportar
+$ Get-Ocupacio C | ConvertTo-Json -Compress
+? "Unitat":"C:\\"
+# SupportsShouldProcess regala -WhatIf i -Confirm
+$ function Clear-Temporal {
+>     [CmdletBinding(SupportsShouldProcess)]
+>     param([Parameter(Mandatory)][string]$Carpeta)
+>     foreach ($f in Get-ChildItem -LiteralPath $Carpeta -File) {
+>         if ($PSCmdlet.ShouldProcess($f.Name, 'Esborrar')) { Remove-Item -LiteralPath $f.FullName }
+>     }
+> }
+$ Set-Content a.tmp 1; Clear-Temporal . -WhatIf; Test-Path a.tmp
+? "Esborrar" on target "a.tmp"
+? True

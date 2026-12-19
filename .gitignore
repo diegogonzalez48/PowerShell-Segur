@@ -1,0 +1,11 @@
+site/
+.venv/
+__pycache__/
+.cache/
+gravacions/
+/captures/
+
+# Mai al repositori: claus, certificats ni credencials
+*.pfx
+*.key
+cred*.xml

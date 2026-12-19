@@ -1,0 +1,17 @@
+# La política d'execució evita accidents, no atacs
+$ Set-Content hola.ps1 "'Hola des del guió'"
+$ & $motor -NoProfile -ExecutionPolicy AllSigned -File hola.ps1
+? not digitally signed
+$ & $motor -NoProfile -ExecutionPolicy Bypass -File hola.ps1
+? Hola des del guió
+# La signatura sí que diu qui l'ha fet i si algú l'ha tocat
+$ $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Curs PowerShell' -CertStoreLocation Cert:\CurrentUser\My
+$ [void](Set-AuthenticodeSignature hola.ps1 -Certificate $cert); (Get-AuthenticodeSignature hola.ps1).SignerCertificate.Subject
+? CN=Curs PowerShell
+$ Set-Content hola.ps1 ((Get-Content hola.ps1 -Raw) -replace 'Hola', 'PIRATA') -NoNewline; (Get-AuthenticodeSignature hola.ps1).Status
+? HashMismatch
+$ Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)"
+# Mode restringit: els cmdlets van, però .NET i la API de Windows no
+$ & $motor -NoProfile -Command '$ExecutionContext.SessionState.LanguageMode = ''ConstrainedLanguage''; (Get-Date).Year; [IO.File]::Exists(''C:/'')'
+? 20
+? only on core types

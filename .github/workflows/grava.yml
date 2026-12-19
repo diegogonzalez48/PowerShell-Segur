@@ -1,0 +1,60 @@
+name: Torna a gravar
+
+# Només a mà: grava les demos i les captures a Windows Server 2025 i les deixa a la branca «gravacions».
+# Després es revisen i es porten a main amb una pull request.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  grava:
+    name: Grava (${{ matrix.motor }})
+    runs-on: windows-2025
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        motor: [pwsh, powershell]
+    defaults:
+      run:
+        shell: ${{ matrix.motor }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .\exemples\demos\demo.ps1 -Grava resultat\demos
+      - env:
+          CAPTURES: ${{ github.workspace }}\resultat\captures
+        run: |
+          Import-Module Pester -MinimumVersion 5.0
+          $c = New-PesterConfiguration
+          $c.Run.Path = 'proves'; $c.Filter.FullName = 'Finestres*'; $c.Run.Exit = $true
+          Invoke-Pester -Configuration $c
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: resultat-${{ matrix.motor }}
+          path: resultat
+          retention-days: 1
+
+  desa:
+    name: Desa a la branca gravacions
+    needs: grava
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # l'únic job que escriu, i no executa codi dels exemples
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: docs
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C gravacions
+          git add docs/demos docs/captures
+          git commit -m "Gravacions i captures noves" || exit 0
+          git push --force origin gravacions
