@@ -1,0 +1,17 @@
+# Windows porta un PowerShell antic, el 5.1. El que evoluciona és el 7
+PS C:\lab> $PSVersionTable.PSVersion.ToString()
+7.6.11
+PS C:\lab> [Runtime.InteropServices.RuntimeInformation]::FrameworkDescription
+.NET 10.0.16
+
+# Sintaxi nova: al 5.1 no s'entén
+PS C:\lab> $nom = $null; $nom ?? 'convidat'
+convidat
+
+# La trampa dels accents: el mateix text ocupa bytes diferents
+PS C:\lab> Set-Content accents.txt 'àèò' -NoNewline; (Get-Item accents.txt).Length
+6
+
+# Per això, digues sempre la codificació
+PS C:\lab> Set-Content accents.txt 'àèò' -Encoding UTF8; Get-Content accents.txt -Encoding UTF8
+àèò

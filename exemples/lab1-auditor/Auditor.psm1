@@ -41,7 +41,7 @@ $script:Comprovacions = @(
     }
     @{ Nom = 'Administradors locals'; Pista = 'Treure els comptes que no calguin'; Bloc = {
             $n = @(Get-LocalGroupMember -SID 'S-1-5-32-544').Count
-            if ($n -le 3) { "OK|$n membres" } else { "AVIS|$n membres" } }
+            if ($n -le 3) { "OK|membres: $n" } else { "AVIS|membres: $n" } }
     }
     @{ Nom = 'Control de comptes (UAC)'; Pista = 'EnableLUA = 1'; Bloc = {
             if ((Get-ValorRegistre 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' 'EnableLUA') -eq 1) { 'OK|activat' } else { 'MAL|desactivat' } }

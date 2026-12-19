@@ -1,0 +1,24 @@
+# Molts errors no aturen el guió
+PS C:\lab> Get-Item C:\no-existeix; 'i continua'
+Get-Item: Cannot find path 'C:\no-existeix' because it does not exist.
+i continua
+
+# Ni tan sols els captura un try
+PS C:\lab> try { Get-Item C:\no-existeix } catch { 'capturat' } finally { 'fi' }
+Get-Item: Cannot find path 'C:\no-existeix' because it does not exist.
+fi
+PS C:\lab> try { Get-Item C:\no-existeix -ErrorAction Stop } catch { "Capturat: $($_.CategoryInfo.Category)" }
+Capturat: ObjectNotFound
+
+# Un programa extern no llança errors: deixa un codi
+PS C:\lab> cmd /c exit 3; "codi: $LASTEXITCODE"
+codi: 3
+PS C:\lab> $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+PS C:\lab> try { cmd /c exit 3; 'continua com si res' } catch { 'aturat: el programa ha fallat' }
+aturat: el programa ha fallat
+
+# StrictMode: una variable mal escrita passa a ser un error
+PS C:\lab> $carpeta = 'dades'; "Esborraria $carpta\*"
+Esborraria \*
+PS C:\lab> Set-StrictMode -Version Latest; "Esborraria $carpta\*"
+InvalidOperation: The variable '$carpta' cannot be retrieved because it has not been set.

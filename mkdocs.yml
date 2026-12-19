@@ -1,0 +1,104 @@
+site_name: PowerShell segur
+site_description: Aprèn PowerShell pas a pas, amb demos, seguretat i finestres WPF (Windows Server 2025, PowerShell 7.6 LTS i 5.1)
+site_author: Diego González
+site_url: https://diegogonzalez48.github.io/PowerShell-Segur/
+repo_url: https://github.com/diegogonzalez48/PowerShell-Segur
+repo_name: PowerShell-Segur
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: material
+  language: ca
+  # Fonts del sistema: el navegador no contacta amb Google Fonts.
+  font: false
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Mode fosc
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clar
+nav:
+  - Inici: index.md
+  - "1 · Primeres passes":
+      - "L0 · Què és PowerShell?": l00-que-es.md
+      - "L1 · Objectes i canonada": l01-objectes.md
+      - "L2 · Variables i cometes": l02-cometes.md
+      - "L3 · Condicions": l03-condicions.md
+      - "L4 · Bucles i fitxers": l04-fitxers.md
+      - "L5 · Funcions": l05-funcions.md
+  - "2 · Guions que aguanten":
+      - "L6 · Registres i esdeveniments": l06-esdeveniments.md
+      - "L7 · Errors": l07-errors.md
+  - "3 · Ciberseguretat":
+      - "L8 · Injecció i entrades hostils": l08-injeccio.md
+      - "L9 · Secrets": l09-secrets.md
+      - "L10 · Execució i signatura": l10-signatura.md
+      - "L11 · Registre, remot i JEA": l11-registre.md
+      - "L12 · Mòduls i qualitat": l12-qualitat.md
+  - "4 · Laboratoris":
+      - "Lab 1 · Auditor de Windows": labs/lab1-auditor.md
+      - "Lab 2 · Accessos sospitosos": labs/lab2-deteccio.md
+      - "Lab 3 · Delegar amb JEA": labs/lab3-jea.md
+      - "Lab 4 · Porpra: trencar i arreglar": labs/lab4-porpra.md
+  - "5 · Ampliació: finestres":
+      - "G1 · Quina interfície triar?": gui/g1-triar.md
+      - "G2 · Windows Forms": gui/g2-forms.md
+      - "G3 · WPF modern amb Fluent": gui/g3-wpf.md
+      - "G4 · Finestres que no es congelen": gui/g4-fils.md
+      - "G5 · Seguretat i accessibilitat": gui/g5-seguretat.md
+      - "Lab 5 · L'auditor amb finestra": gui/lab5-finestra.md
+  - Annexos:
+      - "A · Plantilla segura": annexos/plantilla.md
+      - "B · Full de referència": annexos/xuleta.md
+      - "C · Resolució de problemes": annexos/problemes.md
+      - "D · Les demos a classe": annexos/demos.md
+      - "E · Ús als mòduls": annexos/moduls.md
+  - Bibliografia oficial: bibliografia.md
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  # Inclou els fitxers de exemples/ i de docs/demos/ dins les pàgines: el que es llegeix és el que s'ha executat.
+  - pymdownx.snippets:
+      base_path: ["."]
+      encoding: utf-8-sig
+      check_paths: true
+# Reproductor de demos allotjat al mateix web: cap petició a tercers.
+extra_css:
+  - assets/asciinema/asciinema-player.css
+  - assets/demos.css
+extra_javascript:
+  - assets/asciinema/asciinema-player.min.js
+  - assets/demos.js

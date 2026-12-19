@@ -1,0 +1,22 @@
+# L'analitzador troba el que l'ull no veu
+PS C:\lab> Set-Content dolent.ps1 'param($x); Invoke-Expression $x; $clau = ConvertTo-SecureString "Hivern2026" -AsPlainText -Force; gci'
+PS C:\lab> Invoke-ScriptAnalyzer dolent.ps1 | Select-Object Severity, RuleName
+
+Severity RuleName
+-------- --------
+ Warning PSAvoidUsingCmdletAliases
+ Warning PSUseDeclaredVarsMoreThanAssignments
+   Error PSAvoidUsingConvertToSecureStringWithPlainText
+ Warning PSAvoidUsingInvokeExpression
+
+
+
+# Comprovar la sintaxi sense executar res
+PS C:\lab> $errors = $null; [void][Management.Automation.Language.Parser]::ParseInput('if ($true) { "falta tancar"', [ref]$null, [ref]$errors); $errors[0].Message
+Missing closing '}' in statement block or type definition.
+
+# Integritat d'un fitxer baixat
+PS C:\lab> Set-Content instala.ps1 "'instal·lant'"; $bo = (Get-FileHash instala.ps1).Hash; $bo.Substring(0, 20)
+A76323515E988BB232D6
+PS C:\lab> Add-Content instala.ps1 "'PIRATA'"; if ((Get-FileHash instala.ps1).Hash -eq $bo) { .\instala.ps1 } else { 'Alterat: no l''executo' }
+Alterat: no l'executo

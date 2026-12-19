@@ -1,0 +1,47 @@
+# A la canonada hi passen objectes, no text
+PS C:\lab> Get-Service -Name EventLog
+
+Status   Name               DisplayName
+------   ----               -----------
+Running  EventLog           Windows Event Log
+
+
+PS C:\lab> (Get-Service -Name EventLog).GetType().FullName
+System.ServiceProcess.ServiceController
+
+# Quines propietats té? Get-Member ho diu
+PS C:\lab> Get-Service -Name EventLog | Get-Member -MemberType Property | Select-Object -First 6 Name, Definition
+
+Name                Definition
+----                ----------
+CanPauseAndContinue bool CanPauseAndContinue {get;}
+CanShutdown         bool CanShutdown {get;}
+CanStop             bool CanStop {get;}
+Container           System.ComponentModel.IContainer Container {get;}
+DependentServices   System.ServiceProcess.ServiceController[] DependentServices {get;}
+DisplayName         string DisplayName {get;set;}
+
+
+
+# Filtrar, ordenar i triar, sense retallar columnes
+PS C:\lab> Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 3 Name, Id, @{ n = 'MB'; e = { [int]($_.WorkingSet64 / 1MB) } }
+
+Name                      Id  MB
+----                      --  --
+MsMpEng                 4032 161
+explorer                6884 160
+StartMenuExperienceHost 7444 133
+
+
+PS C:\lab> Get-Service | Where-Object Status -eq 'Running' | Group-Object StartType -NoElement
+
+Count Name
+----- ----
+   63 Automatic
+   42 Manual
+
+
+
+# Format-Table, sempre al final: després ja no hi ha serveis, només dibuix
+PS C:\lab> Get-Service -Name EventLog | Format-Table Name | Select-Object -First 1 | ForEach-Object { $_.GetType().Name }
+FormatStartData

@@ -1,0 +1,36 @@
+# Invoke-Expression converteix un text en codi
+PS C:\lab> $carpeta = '.; "PIRATA: soc $env:USERNAME"'
+PS C:\lab> Invoke-Expression "Get-ChildItem -Name $carpeta"
+PIRATA: soc runneradmin
+
+# Passat com a argument, el mateix text només és un nom estrany
+PS C:\lab> Get-ChildItem -Name -LiteralPath $carpeta
+Get-ChildItem : Cannot find drive. A drive with the name '.; "PIRATA' does not exist.
+At line:1 char:1
++ Get-ChildItem -Name -LiteralPath $carpeta
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (.; "PIRATA:String) [Get-ChildItem],
+DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+
+# ExpandString també executa codi, i sembla innocent
+PS C:\lab> $plantilla = 'Benvolgut $("PIRATA")'; $ExecutionContext.InvokeCommand.ExpandString($plantilla)
+Benvolgut PIRATA
+
+# I cridar cmd obre la porta d'un altre intèrpret
+PS C:\lab> $fitxer = 'a.txt & echo PIRATA'; cmd /c "echo Busco $fitxer"
+Busco a.txt
+PIRATA
+
+# Ruta que surt de la carpeta
+PS C:\lab> $base = (New-Item dades -ItemType Directory).FullName; Set-Content secret.txt 'SECRET'
+PS C:\lab> Get-Content (Join-Path $base '..\secret.txt')
+SECRET
+PS C:\lab> $ruta = [IO.Path]::GetFullPath((Join-Path $base '..\secret.txt')); $ruta.StartsWith("$base\")
+False
+
+# Validar: dir què s'accepta. \z i no $, que deixa passar un salt de línia final
+PS C:\lab> "anna`n" -match '^[a-z]+$'; "anna`n" -match '^[a-z]+\z'
+True
+False

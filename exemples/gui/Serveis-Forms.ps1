@@ -24,7 +24,7 @@ $etiqueta = [System.Windows.Forms.Label]@{ Text = '&Cerca:'; Location = '12, 15'
 $cerca = [System.Windows.Forms.TextBox]@{ Location = '75, 12'; Width = 533; Anchor = 'Top, Left, Right'; MaxLength = 60 }
 $llista = [System.Windows.Forms.ListView]@{
     Location = '12, 48'; Size = '596, 310'; Anchor = 'Top, Bottom, Left, Right'
-    View = 'Details'; FullRowSelect = $true; GridLines = $true
+    View = 'Details'; FullRowSelect = $true; GridLines = -not $Fosc
 }
 [void]$llista.Columns.Add('Nom', 190)
 [void]$llista.Columns.Add('Descripció', 290)

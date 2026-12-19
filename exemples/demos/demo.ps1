@@ -112,7 +112,7 @@ if ($Prova -or $Grava) {
         $carpeta = Join-Path $Grava "ps$versio"
         [void](New-Item -ItemType Directory -Force -Path $carpeta)
         $carpeta = (Resolve-Path -LiteralPath $carpeta).ProviderPath
-        $cap = ConvertTo-Json -Compress ([ordered]@{ version = 2; width = 100; height = 26; title = "$($f.BaseName) · $nomVersio" })
+        $cap = [ordered]@{ version = 2; width = 100; height = 26; title = "$($f.BaseName) · $nomVersio" } | ConvertTo-Json -Compress
         [IO.File]::WriteAllText((Join-Path $carpeta "$($f.BaseName).cast"), ((@($cap) + $events) -join "`n") + "`n", $utf8)
         [IO.File]::WriteAllText((Join-Path $carpeta "$($f.BaseName).txt"), $pla.ToString().Trim() + "`n", $utf8)
     }

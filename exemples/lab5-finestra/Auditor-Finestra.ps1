@@ -36,7 +36,7 @@ $rellotge.Add_Tick({
             $estat.Feina.EndInvoke($estat.Espera)
             $mal = @($files | Where-Object { $_.Estat -eq 'MAL' }).Count
             $avis = @($files | Where-Object { $_.Estat -eq 'AVIS' }).Count
-            $ui.Peu.Text = "$($files.Count) comprovacions: $mal errors i $avis avisos."
+            $ui.Peu.Text = "$($files.Count) comprovacions: errors, $mal; avisos, $avis."
         }
         catch { $ui.Peu.Text = "L'auditoria ha fallat: $($_.Exception.Message)" }
         finally {

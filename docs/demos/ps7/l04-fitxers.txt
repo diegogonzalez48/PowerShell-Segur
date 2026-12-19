@@ -1,0 +1,31 @@
+# Crear i recórrer fitxers: cada element és un objecte sencer
+PS C:\lab> 1..3 | ForEach-Object { Set-Content "acta $_.txt" "Acta número $_" }
+PS C:\lab> foreach ($f in Get-ChildItem -Filter *.txt) { '{0}: {1} bytes' -f $f.Name, $f.Length }
+acta 1.txt: 16 bytes
+acta 2.txt: 16 bytes
+acta 3.txt: 16 bytes
+
+# Un CSV es llegeix com a objectes, amb les columnes com a propietats
+PS C:\lab> @'
+>> usuari;departament
+>> anna.puig;Vendes
+>> joan.serra;Direcció
+>> pere.vila;Vendes
+>> '@ | Set-Content usuaris.csv -Encoding UTF8
+PS C:\lab> $usuaris = Import-Csv usuaris.csv -Delimiter ';' -Encoding UTF8; $usuaris | Group-Object departament -NoElement
+
+Count Name
+----- ----
+    1 Direcció
+    2 Vendes
+
+
+# Abans d'esborrar, assaja: -WhatIf diu què faria i no ho fa
+PS C:\lab> Remove-Item *.txt -WhatIf
+What if: Performing the operation "Remove File" on target "C:\Users\runneradmin\AppData\Local\Temp\demo-e0cf31f2-387c-4d00-8255-97923cfa0b4e\acta 1.txt".
+What if: Performing the operation "Remove File" on target "C:\Users\runneradmin\AppData\Local\Temp\demo-e0cf31f2-387c-4d00-8255-97923cfa0b4e\acta 2.txt".
+What if: Performing the operation "Remove File" on target "C:\Users\runneradmin\AppData\Local\Temp\demo-e0cf31f2-387c-4d00-8255-97923cfa0b4e\acta 3.txt".
+PS C:\lab> (Get-ChildItem -Filter *.txt).Count
+3
+PS C:\lab> Remove-Item *.txt; @(Get-ChildItem -Filter *.txt).Count
+0

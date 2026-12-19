@@ -1,0 +1,32 @@
+# Els registres de Windows també són objectes
+PS C:\lab> Get-WinEvent -LogName System -MaxEvents 3 | Select-Object TimeCreated, Id, ProviderName
+
+TimeCreated             Id ProviderName
+-----------             -- ------------
+12/19/2026 8:35:06 AM 7036 Service Control Manager
+12/19/2026 8:35:06 AM 7036 Service Control Manager
+12/19/2026 8:34:41 AM 7036 Service Control Manager
+
+
+# Filtrar a l'origen (FilterHashtable) és molt més ràpid que Where-Object
+PS C:\lab> $filtre = @{ LogName = 'System'; StartTime = (Get-Date).AddDays(-2) }
+PS C:\lab> Get-WinEvent -FilterHashtable $filtre -MaxEvents 200 | Group-Object ProviderName -NoElement | Sort-Object Count -Descending | Select-Object -First 4
+
+Count Name
+----- ----
+  119 Service Control Manager
+   22 Microsoft-Windows-Hyper-…
+   21 Microsoft-Windows-HttpSe…
+    5 Microsoft-Windows-Hyper-…
+
+
+# El detall, per nom i des de l'XML; mai retallant el missatge, que canvia amb l'idioma
+PS C:\lab> $e = Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Service Control Manager' } -MaxEvents 1
+PS C:\lab> ([xml]$e.ToXml()).Event.System.Provider.Name
+Service Control Manager
+PS C:\lab> ([xml]$e.ToXml()).Event.EventData.Data | Select-Object -First 2 Name, '#text'
+
+Name   #text
+----   -----
+param1 Device Install Service
+param2 stopped
