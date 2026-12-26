@@ -47,7 +47,7 @@ zensical serve
 | --- | --- | --- |
 | PowerShell 7.6 LTS (contingut) | 7.6.11 | 14/11/2028 |
 | asciinema-player | 3.19.0, a `docs/assets/asciinema/` (Apache 2.0) | — (actualització manual) |
-| Zensical | 0.1.5 (beta, MIT) | — |
+| Zensical | 0.1.8 (beta, MIT) | — |
 | Python (CI) | 3.14 | 31/10/2030 |
 | Actions | fixades per SHA | Node 24: 30/04/2028 |
 
